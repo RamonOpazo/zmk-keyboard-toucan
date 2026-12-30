@@ -99,8 +99,9 @@ static bool is_listening(int index) {
     if (at == 0) {
         return false;
     }
-    /* Signed, because it may have asked just after we looked at the clock. */
-    if ((int32_t)(k_uptime_get_32() - at) > CONFIG_TOUCAN_CHANNEL_LISTEN_SECONDS * MSEC_PER_SEC) {
+    /* Signed on both sides: the | 1 can leave the time of the question a millisecond ahead of the clock. */
+    const int32_t limit = CONFIG_TOUCAN_CHANNEL_LISTEN_SECONDS * MSEC_PER_SEC;
+    if ((int32_t)(k_uptime_get_32() - at) > limit) {
         atomic_cas(&asked_at[index], (atomic_val_t)at, 0);
         return false;
     }
