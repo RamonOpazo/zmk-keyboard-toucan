@@ -1,8 +1,17 @@
+/*
+ * The layout of my Toucan. The drawings and the reasons are in layout.md.
+ *
+ * Compose is right Alt on my computer, and the layout there is us. The symbols that no key types are sent as Compose
+ * sequences: they need the XCompose file of my dotfiles.
+ */
+
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/outputs.h>
+#include <dt-bindings/zmk/modifiers.h>
 
+/* The trackpad scrolls in layers 1 and 2: see toucan.dtsi */
 #define BASE 0
 #define NAV  1
 #define SYM  2
@@ -12,63 +21,402 @@
     conditional_layers {
         compatible = "zmk,conditional-layers";
         tri_layer {
-            if-layers = <1 2>;
-            then-layer = <3>;
+            if-layers = <NAV SYM>;
+            then-layer = <ADJ>;
+        };
+    };
+
+    /*
+     * Each one taps Compose and then its sequence. Shift is let go first: most of them are typed with it held, and it
+     * would change the letters of the sequence. To type two in a row, Shift has to be pressed again.
+     */
+    macros {
+        /* λ */
+        lambda: lambda {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp G &kp L>;
+        };
+        /* √ */
+        root: root {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp M &kp R>;
+        };
+        /* × */
+        times: times {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp X &kp X>;
+        };
+        /* ± */
+        plus_minus: plus_minus {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp PLUS &kp MINUS>;
+        };
+        /* ≈ */
+        approx: approx {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp M &kp TILDE &kp TILDE>;
+        };
+        /* ¬ */
+        logic_not: logic_not {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp M &kp EXCL &kp EXCL>;
+        };
+        /* ° */
+        degree: degree {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp O &kp O>;
+        };
+        /* … */
+        ellipsis: ellipsis {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp DOT &kp DOT>;
+        };
+        /* ¥ */
+        yen: yen {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp Y &kp EQUAL>;
+        };
+        /* £ */
+        pound: pound {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp MINUS &kp L>;
+        };
+        /* € */
+        euro: euro {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp EQUAL &kp E>;
+        };
+        /* ⟨ */
+        angle_left: angle_left {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp M &kp LPAR &kp LT>;
+        };
+        /* ⟩ */
+        angle_right: angle_right {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp M &kp RPAR &kp GT>;
+        };
+        /* « */
+        guille_left: guille_left {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp LT &kp LT>;
+        };
+        /* » */
+        guille_right: guille_right {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp GT &kp GT>;
+        };
+        /* — */
+        em_dash: em_dash {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp MINUS &kp MINUS &kp MINUS>;
+        };
+        /* – */
+        en_dash: en_dash {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp MINUS &kp MINUS &kp DOT>;
+        };
+        /* § */
+        section: section {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp S &kp O>;
+        };
+        /* ¶ */
+        paragraph: paragraph {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp P &kp EXCL>;
+        };
+        /* · */
+        mid_dot: mid_dot {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp DOT &kp MINUS>;
+        };
+        /* • */
+        bullet: bullet {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp DOT &kp EQUAL>;
+        };
+    };
+
+    /* The first alone, and the second with Shift. */
+    behaviors {
+        /* Backspace, Delete */
+        bspc_del: bspc_del {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp BSPC>, <&kp DEL>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* , ; */
+        comma_semi: comma_semi {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp COMMA>, <&kp SEMI>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* . : */
+        dot_colon: dot_colon {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp DOT>, <&kp COLON>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* @ ¥ */
+        at_yen: at_yen {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp AT>, <&yen>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* # £ */
+        hash_pound: hash_pound {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp HASH>, <&pound>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* $ € */
+        dollar_euro: dollar_euro {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp DLLR>, <&euro>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* \ λ */
+        bslh_lambda: bslh_lambda {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp BSLH>, <&lambda>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* ^ √ */
+        caret_root: caret_root {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp CARET>, <&root>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* * × */
+        star_times: star_times {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp STAR>, <&times>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* % ± */
+        prcnt_pm: prcnt_pm {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp PRCNT>, <&plus_minus>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* ~ ≈ */
+        tilde_approx: tilde_approx {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp TILDE>, <&approx>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* ` ° */
+        grave_degree: grave_degree {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp GRAVE>, <&degree>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* & | */
+        and_or: and_or {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp AMPS>, <&kp PIPE>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* ? … */
+        qmark_dots: qmark_dots {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp QMARK>, <&ellipsis>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* ! ¬ */
+        excl_not: excl_not {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp EXCL>, <&logic_not>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* ( ⟨ */
+        paren_left: paren_left {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LPAR>, <&angle_left>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* ) ⟩ */
+        paren_right: paren_right {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp RPAR>, <&angle_right>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* < « */
+        less_guille: less_guille {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LT>, <&guille_left>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* > » */
+        more_guille: more_guille {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp GT>, <&guille_right>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* — – */
+        dashes: dashes {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&em_dash>, <&en_dash>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* § ¶ */
+        sect_para: sect_para {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&section>, <&paragraph>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        /* · • */
+        dots: dots {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&mid_dot>, <&bullet>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
         };
     };
 
     keymap {
         compatible = "zmk,keymap";
 
+        /* Colemak-DH. The last thumb key is Compose. */
         base {
             display-name = "BASE";
             bindings = <
-                &kp TAB   &kp Q &kp W &kp E &kp R &kp T   &kp Y &kp U  &kp I     &kp O   &kp P    &kp BSPC
-                &kp LCTRL &kp A &kp S &kp D &kp F &kp G   &kp H &kp J  &kp K     &kp L   &kp SEMI &kp SQT
-                &kp LSHFT &kp Z &kp X &kp C &kp V &kp B   &kp N &kp M  &kp COMMA &kp DOT &kp FSLH &kp ESC
-                                &kp LGUI &mo 1 &kp SPACE   &kp RET &mo 2 &kp RALT
+                &kp TAB       &kp Q &kp W &kp F &kp P &kp B   &kp J &kp L &kp U       &kp Y      &kp SQT  &bspc_del
+                &kp LSHFT     &kp A &kp R &kp S &kp T &kp G   &kp M &kp N &kp E       &kp I      &kp O    &kp RSHFT
+                &mt LCTRL ESC &kp Z &kp X &kp C &kp D &kp V   &kp K &kp H &comma_semi &dot_colon &kp FSLH &kp RCTRL
+                                          &kp LGUI &mo NAV &kp SPACE   &kp RET &mo SYM &kp RALT
             >;
         };
 
+        /* No full stop here: with GUI it closes a window, and it would be beside the arrows. */
         nav {
             display-name = "NAV";
             bindings = <
-                &kp TAB     &kp N1          &kp N2       &kp N3       &kp N4       &kp N5         &kp N6   &kp N7   &kp N8 &kp N9    &kp N0 &kp BSPC
-                &bt BT_CLR  &bt BT_SEL 0    &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &kp LEFT &kp DOWN &kp UP &kp RIGHT &trans &trans
-                &kp LSHFT   &studio_unlock  &trans       &trans       &trans       &trans         &trans   &trans   &trans &trans    &trans &trans
-                                                &kp LGUI     &trans       &kp SPACE      &kp RET  &trans   &kp RALT
+                &trans &kp N1    &kp N2    &kp N3   &kp N4   &kp N5   &kp N6 &kp N7   &kp N8    &kp N9    &kp N0    &trans
+                &trans &sk LCTRL &sk LSHFT &sk LALT &sk LGUI &none    &none  &kp LEFT &kp DOWN  &kp UP    &kp RIGHT &trans
+                &trans &none     &none     &none    &none    &none    &none  &kp HOME &kp PG_DN &kp PG_UP &kp END   &trans
+                                           &trans &trans &trans   &trans &trans &kp LALT
             >;
         };
 
+        /* Shift gives the sister of each symbol. */
         sym {
             display-name = "SYM";
             bindings = <
-                &kp TAB   &kp EXCL &kp AT &kp HASH &kp DLLR &kp PRCNT   &kp CARET &kp AMPS  &kp KP_MULTIPLY &kp LPAR &kp RPAR &kp BSPC
-                &kp LCTRL &trans   &trans &trans   &trans   &trans      &kp MINUS &kp EQUAL &kp LBKT        &kp RBKT &kp BSLH &kp GRAVE
-                &kp LSHFT &trans   &trans &trans   &trans   &trans      &kp UNDER &kp PLUS  &kp LBRC        &kp RBRC &kp PIPE &kp TILDE
-                                          &kp LGUI &trans   &kp SPACE   &kp RET   &trans    &kp RALT
+                &trans &none         &at_yen       &hash_pound &dollar_euro &bslh_lambda   &none &kp LBKT     &kp RBKT     &sect_para &none &trans
+                &trans &caret_root   &star_times   &kp EQUAL   &kp MINUS    &prcnt_pm      &none &paren_left  &paren_right &dashes    &none &trans
+                &trans &tilde_approx &grave_degree &and_or     &qmark_dots  &excl_not      &none &less_guille &more_guille &dots      &none &trans
+                                                   &trans &trans &trans   &trans &trans &trans
             >;
         };
 
+        /* BT_CLR must not go to the left corner: that key is Esc in the other layers. */
         adj {
             display-name = "ADJ";
             bindings = <
-                &mo TAB   &trans &kp F7 &kp F8 &kp F9 &kp F12   &kp C_VOL_DN &kp C_MUTE  &kp C_VOL_UP &trans &trans &kp BSPC
-                &kp LCTRL &trans &kp F4 &kp F5 &kp F6 &kp F11   &trans       &trans      &trans       &trans &trans &trans
-                &bt LSHFT &trans &kp F1 &kp F2 &kp F3 &kp F10   &trans       &trans      &trans       &trans &trans &trans
-                                   &kp LGUI &mo NAV &kp SPACE   &kp RET &mo 2 &kp RALT
+                &none          &kp F1       &kp F2       &kp F3       &kp F4       &kp F5         &kp F6     &kp F7       &kp F8       &kp F9       &kp F10      &none
+                &none          &kp F11      &kp F12      &none        &none        &none          &kp C_MUTE &kp C_VOL_DN &kp C_VOL_UP &kp C_BRI_DN &kp C_BRI_UP &none
+                &studio_unlock &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &none      &none        &none        &none        &none        &bt BT_CLR
+                                                         &trans &trans &trans   &trans &trans &trans
             >;
         };
+
+        /* Room for the layers that ZMK Studio can add. */
         extra_1 {
-                status = "reserved";
+            status = "reserved";
         };
 
         extra_2 {
-                status = "reserved";
+            status = "reserved";
         };
 
         extra_3 {
-                status = "reserved";
+            status = "reserved";
         };
     };
 };
