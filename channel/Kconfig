@@ -1,0 +1,14 @@
+config TOUCAN_CHANNEL
+    bool "Tell the computer the active layers and the keys that are down"
+    depends on !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
+    depends on ZMK_USB || ZMK_BLE
+    select ZMK_LOW_PRIORITY_WORK_QUEUE
+    help
+      A second HID device that types nothing, for a program that draws the
+      keyboard. It is silent until that program asks, and it only sends where
+      the keys go. Over USB it needs USB_HID_DEVICE_COUNT=2.
+
+config TOUCAN_CHANNEL_LISTEN_SECONDS
+    int "Seconds that it goes on sending after the computer asks"
+    default 15
+    depends on TOUCAN_CHANNEL
