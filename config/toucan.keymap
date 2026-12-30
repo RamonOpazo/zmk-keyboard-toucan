@@ -27,8 +27,8 @@
     };
 
     /*
-     * Each one taps Compose and then its sequence. Shift is let go first: most of them are typed with it held, and it
-     * would change the letters of the sequence. To type two in a row, Shift has to be pressed again.
+     * Each one taps Compose and then its sequence. Most of them are typed with Shift held, and it would change the
+     * letters of the sequence: the plain_ keys, below, hide it. The signs that need Shift anyway are normal keys.
      */
     macros {
         /* λ */
@@ -37,7 +37,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp G &kp L>;
+            bindings = <&kp RALT &plain_g &plain_l>;
         };
         /* √ */
         root: root {
@@ -45,7 +45,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp M &kp R>;
+            bindings = <&kp RALT &plain_m &plain_r>;
         };
         /* × */
         times: times {
@@ -53,7 +53,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp X &kp X>;
+            bindings = <&kp RALT &plain_x &plain_x>;
         };
         /* ± */
         plus_minus: plus_minus {
@@ -61,7 +61,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp PLUS &kp MINUS>;
+            bindings = <&kp RALT &kp PLUS &plain_minus>;
         };
         /* ≈ */
         approx: approx {
@@ -69,7 +69,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp M &kp TILDE &kp TILDE>;
+            bindings = <&kp RALT &plain_m &kp TILDE &kp TILDE>;
         };
         /* ¬ */
         logic_not: logic_not {
@@ -77,7 +77,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp M &kp EXCL &kp EXCL>;
+            bindings = <&kp RALT &plain_m &kp EXCL &kp EXCL>;
         };
         /* ° */
         degree: degree {
@@ -85,7 +85,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp O &kp O>;
+            bindings = <&kp RALT &plain_o &plain_o>;
         };
         /* … */
         ellipsis: ellipsis {
@@ -93,7 +93,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp DOT &kp DOT>;
+            bindings = <&kp RALT &plain_dot &plain_dot>;
         };
         /* ¥ */
         yen: yen {
@@ -101,7 +101,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp Y &kp EQUAL>;
+            bindings = <&kp RALT &plain_y &plain_equal>;
         };
         /* £ */
         pound: pound {
@@ -109,7 +109,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp MINUS &kp L>;
+            bindings = <&kp RALT &plain_minus &plain_l>;
         };
         /* € */
         euro: euro {
@@ -117,7 +117,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp EQUAL &kp E>;
+            bindings = <&kp RALT &plain_equal &plain_e>;
         };
         /* ⟨ */
         angle_left: angle_left {
@@ -125,7 +125,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp M &kp LPAR &kp LT>;
+            bindings = <&kp RALT &plain_m &kp LPAR &kp LT>;
         };
         /* ⟩ */
         angle_right: angle_right {
@@ -133,7 +133,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp M &kp RPAR &kp GT>;
+            bindings = <&kp RALT &plain_m &kp RPAR &kp GT>;
         };
         /* « */
         guille_left: guille_left {
@@ -141,7 +141,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp LT &kp LT>;
+            bindings = <&kp RALT &kp LT &kp LT>;
         };
         /* » */
         guille_right: guille_right {
@@ -149,7 +149,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp GT &kp GT>;
+            bindings = <&kp RALT &kp GT &kp GT>;
         };
         /* — */
         em_dash: em_dash {
@@ -157,7 +157,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp MINUS &kp MINUS &kp MINUS>;
+            bindings = <&kp RALT &plain_minus &plain_minus &plain_minus>;
         };
         /* – */
         en_dash: en_dash {
@@ -165,7 +165,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp MINUS &kp MINUS &kp DOT>;
+            bindings = <&kp RALT &plain_minus &plain_minus &plain_dot>;
         };
         /* § */
         section: section {
@@ -173,7 +173,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp S &kp O>;
+            bindings = <&kp RALT &plain_s &plain_o>;
         };
         /* ¶ */
         paragraph: paragraph {
@@ -181,7 +181,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp P &kp EXCL>;
+            bindings = <&kp RALT &plain_p &kp EXCL>;
         };
         /* · */
         mid_dot: mid_dot {
@@ -189,7 +189,7 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp DOT &kp MINUS>;
+            bindings = <&kp RALT &plain_dot &plain_minus>;
         };
         /* • */
         bullet: bullet {
@@ -197,7 +197,89 @@
             #binding-cells = <0>;
             wait-ms = <10>;
             tap-ms = <10>;
-            bindings = <&macro_release &kp LSHFT &kp RSHFT>, <&macro_tap &kp RALT &kp DOT &kp EQUAL>;
+            bindings = <&kp RALT &plain_dot &plain_equal>;
+        };
+    };
+
+    /* For the macros: the same key with Shift or without it, and Shift is hidden from the computer meanwhile. */
+    behaviors {
+        plain_e: plain_e {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp E>, <&kp E>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        plain_g: plain_g {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp G>, <&kp G>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        plain_l: plain_l {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp L>, <&kp L>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        plain_m: plain_m {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp M>, <&kp M>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        plain_o: plain_o {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp O>, <&kp O>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        plain_p: plain_p {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp P>, <&kp P>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        plain_r: plain_r {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp R>, <&kp R>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        plain_s: plain_s {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp S>, <&kp S>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        plain_x: plain_x {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp X>, <&kp X>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        plain_y: plain_y {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp Y>, <&kp Y>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        plain_dot: plain_dot {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp DOT>, <&kp DOT>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        plain_equal: plain_equal {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp EQUAL>, <&kp EQUAL>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        plain_minus: plain_minus {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp MINUS>, <&kp MINUS>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
         };
     };
 
